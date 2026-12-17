@@ -1,0 +1,35 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html { -webkit-text-size-adjust: 100%; }
+  body { @apply bg-canvas text-ink antialiased; font-feature-settings: "tnum" 1, "lnum" 1, "cv11" 1; overflow-x: hidden; }
+  :focus-visible { @apply outline-none ring-2 ring-accent/40 ring-offset-1; }
+}
+
+@layer components {
+  .card { @apply min-w-0 rounded-xl border border-line bg-white shadow-card; }
+  .card-h { @apply flex flex-wrap items-center justify-between gap-2 border-b border-line px-5 py-3.5; }
+  .card-t { @apply text-sm font-semibold text-ink; }
+  .card-s { @apply text-xs text-muted; }
+  .eyebrow { @apply text-xs font-medium text-muted; }
+
+  .tbl-wrap { @apply overflow-x-auto; }
+  .tbl { @apply w-full border-collapse text-sm; }
+  .tbl th { @apply border-b border-line bg-canvas px-2.5 py-2.5 text-left align-bottom text-xs font-medium leading-tight text-muted; }
+  .tbl td { @apply border-b border-line px-2.5 py-3 align-middle; }
+  .tbl tbody tr:last-child td { @apply border-b-0; }
+  .tbl .num { font-variant-numeric: tabular-nums; text-align: right; white-space: nowrap; }
+  .tbl tr.row-link { @apply cursor-pointer; }
+  .tbl tr.row-link:hover td { @apply bg-canvas; }
+  .tbl tfoot td { @apply border-t border-line bg-canvas font-semibold; }
+  .num { font-variant-numeric: tabular-nums; }
+
+  .input { @apply h-10 w-full rounded-lg border border-line bg-white px-3 text-sm text-ink placeholder:text-slate-400 outline-none transition-colors hover:border-slate-300 focus:border-accent focus:ring-2 focus:ring-accent/20; }
+  .input[aria-invalid="true"] { @apply border-neg ring-2 ring-neg/15; }
+  .label { @apply mb-1.5 block text-xs font-medium text-ink/80; }
+  .btn { @apply inline-flex h-10 items-center justify-center gap-2 rounded-lg bg-accent px-4 text-sm font-medium text-white transition-colors hover:bg-accent-hover disabled:cursor-not-allowed disabled:opacity-60; }
+  .btn-ghost { @apply inline-flex h-10 items-center justify-center gap-2 rounded-lg border border-line bg-white px-3.5 text-sm font-medium text-ink transition-colors hover:bg-canvas; }
+  .chip { @apply inline-flex items-center rounded-md px-2 py-0.5 text-xs font-medium; }
+}
